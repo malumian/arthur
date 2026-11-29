@@ -45,7 +45,7 @@ You can imagine my surprise when I didn't realize how quickly the time flew when
 
 I was given additional confidence in my choice by an event that happened a year ago. I decided to take an offline course and met a guy who came to learn programming just like me. He then offered me a project job to develop a website for a construction company he worked for. It was the first real money I'd earned for coding, and I was incredibly happy.
 
-At this point, I've been studying programming for two years now. And you know what the most important thing is? I may sound naive, but that's how I really feel, I haven't lost interest and I don't think I ever will. Once I get deeper into a particular subject or problem, and there it turns out to be even deeper — it just drives me. Having an interest in what you do is a privilege that not everyone can afford. I can confidently say that I am lucky to have found what I want to do professionally.
+At this point, I've been programming for two years now. And you know what the most important thing is? I may sound naive, but that's how I really feel, I haven't lost interest and I don't think I ever will. Once I get deeper into a particular subject or problem, and there it turns out to be even deeper — it just drives me. Having an interest in what you do is a privilege that not everyone can afford. I can confidently say that I am lucky to have found what I want to do professionally.
 
 ## Graduation
 
@@ -59,7 +59,7 @@ I also see a certain parallel between law and programming, since lawyers, like p
 
 ## Future
 
-So what's next? I plan to find a job in an IT company, to get fundamental knowledge that programmers get in universities, to study new technologies, in general to improve my qualification as a specialist.
+So what's next? I plan to find a job at a top tech company, to get fundamental knowledge that programmers get in universities, to study new technologies, in general to improve my qualification as a specialist.
 
 That's my story.
 
