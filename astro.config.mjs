@@ -30,8 +30,8 @@ export default defineConfig({
     ],
     shikiConfig: {
       themes: {
-        light: 'catppuccin-latte',
-        dark: 'catppuccin-mocha',
+        light: 'github-light-default',
+        dark: 'github-dark-default',
       },
     },
     remarkPlugins: [remarkReadingTime],
