@@ -7,7 +7,7 @@ In this post, I'll share what I believe to be the most productive way to develop
 
 ## Prerequirements
 
-![hhkb-professional-hybrid-type-s.webp](../../assets/blog/my-developer-workflow-on-macos/hhkb-professional-hybrid-type-s.webp)
+![HHKB Professional Hybrid Type-S keyboard](../../assets/blog/my-developer-workflow-on-macos/hhkb-professional-hybrid-type-s.webp)
 
 The only essential requirement to achieve the same level of efficiency is touch typing. In my experience, you need to reach a typing speed of around 60 words per minute to feel completely comfortable.
 
@@ -21,7 +21,12 @@ Another useful thing I've done with Karabiner is setting up a `Hyper Key`. A `Hy
 
 import Video from '@/components/Video.astro';
 
-<Video src='/videos/blog/my-developer-workflow-on-macos/aerospace.mp4 ' />
+<Video
+  src='/videos/blog/my-developer-workflow-on-macos/aerospace.mp4'
+  width={1920}
+  height={1080}
+  label='Screen recording of switching workspaces in AeroSpace'
+/>
 
 [AeroSpace](https://github.com/nikitabobko/AeroSpace) is an i3-like tiling window manager for macOS. After trying several options, this one felt the most natural and flexible. It gives me unlimited virtual workspaces, predictable window behavior, and the ability to fully control navigation with the keyboard.
 
@@ -60,13 +65,13 @@ The real power comes from automation. Apps automatically move to their dedicated
 
 ## Terminal
 
-![kitty.png](../../assets/blog/my-developer-workflow-on-macos/kitty.png)
+![kitty terminal with a zsh prompt and a tmux status bar](../../assets/blog/my-developer-workflow-on-macos/kitty.png)
 
 I use [kitty](https://github.com/kovidgoyal/kitty), a lightweight and highly configurable terminal. Before that, I used iTerm2, but I didn't really like configuring it through the GUI, and it felt heavier. However, iTerm2 did render colors and fonts a bit better.
 
 ### tmux
 
-![tmux.webp](../../assets/blog/my-developer-workflow-on-macos/tmux.png)
+![tmux session picker above three panes: a shell, Neovim with an ESLint config, and the Astro dev server log](../../assets/blog/my-developer-workflow-on-macos/tmux.png)
 
 [tmux](https://github.com/tmux/tmux) is a terminal multiplexer — it probably needs no introduction. One small tweak I highly recommend is changing the default window index from 0 to 1. Since the number keys on the keyboard start at 1, it just feels more intuitive. I also suggest remapping the pane navigation shortcuts to Vim-style `hjkl`.
 
@@ -74,7 +79,7 @@ What really takes productivity to the next level is pairing tmux with [tmux-sess
 
 ### Neovim
 
-![neovim.png](../../assets/blog/my-developer-workflow-on-macos/neovim.png)
+![Neovim with the LazyVim dashboard and a file explorer open on the dotfiles repository](../../assets/blog/my-developer-workflow-on-macos/neovim.png)
 
 Vim is the best text editor, and [Neovim](https://github.com/neovim/neovim) takes it even further. It provides one of the most efficient and comfortable ways to work with text.
 

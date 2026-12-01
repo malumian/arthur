@@ -29,6 +29,9 @@
   --space-l: 2rem;
   --space-xl: 3rem;
 
+  --radius-s: 0.25rem;
+  --radius-m: 0.5rem;
+
   --font-family-sans-serif:
     system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
     sans-serif;

@@ -23,4 +23,4 @@ Before the Logitech Ergo Keyboard, I also tried a Corne split keyboard from AliE
 
 I think I'll stick with this setup for the next few years. It's not perfect, but it feels like I've finally stopped chasing perfection and just picked tools that are comfortable to use.
 
-![desk.jpeg](../../assets/blog/peripherals/desk.jpeg)
+![Logitech ergonomic keyboard, vertical mouse, and wired headphones on a desk](../../assets/blog/peripherals/desk.jpeg)

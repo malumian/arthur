@@ -11,7 +11,14 @@ const {title, description} = PAGES_METADATA.home;
 <Default title={title} description={description}>
   <section>
     <h1>Arthur Malumian</h1>
-    <Image class='photo' src={ArthurMalumianImage} alt='Arthur Malumian' />
+    <Image
+      class='photo'
+      src={ArthurMalumianImage}
+      alt='Arthur Malumian'
+      layout='constrained'
+      width={240}
+      priority
+    />
     <p>
       I am Arthur Malumian (рус. Арту́р Малумя́н), a programmer based in
       Novosibirsk, Russia.
