@@ -49,8 +49,8 @@ const getPageUrl = (pageNumber: number) => {
           return (
             <article>
               <a class='post-link' href={`/blog/${post.id}/`}>
-                <h2 class='post-heading'>{post.data.title}</h2>
                 <FormattedDate class='post-date' date={post.data.date} />
+                <h2 class='post-heading'>{post.data.title}</h2>
                 <p class='post-excerpt'>{excerpt}</p>
               </a>
             </article>
@@ -127,37 +127,37 @@ const getPageUrl = (pageNumber: number) => {
     display: flex;
     flex-direction: column;
     gap: 2rem;
-    text-align: center;
+  }
+  .posts-list > article + article {
+    padding-top: 2rem;
+    border-top: var(--border-subtle);
   }
 
   .post-link {
-    border: var(--border);
-    padding: 2rem;
     text-decoration: none;
     display: flex;
     flex-direction: column;
-    align-items: center;
     color: var(--color-text-base);
     gap: 0.5rem;
     font-family: var(--font-family-sans-serif-condensed);
   }
-  .post-link:hover {
-    border-color: var(--color-primary-hover);
+  .post-link:hover .post-heading {
+    color: var(--color-primary-hover);
   }
-  .post-link:active {
-    border-color: var(--color-primary-active);
-  }
-  .post-link:focus-within {
-    outline: none;
-    border-color: var(--color-primary);
+  .post-link:active .post-heading {
+    color: var(--color-primary-active);
   }
 
   .post-heading {
     margin: 0;
     font-size: var(--font-size-heading-3);
+    transition: color 0.15s ease;
   }
 
   .post-date {
+    font-size: var(--font-size-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
     color: var(--color-text-secondary);
   }
 
@@ -194,35 +194,31 @@ const getPageUrl = (pageNumber: number) => {
 
   .pagination-link {
     display: block;
-    border: var(--border);
     color: var(--color-text-base);
     line-height: 1;
-    padding: 0.75rem 1rem;
+    padding: 0.5rem 0.75rem;
     text-decoration: none;
   }
   .pagination-link:hover {
-    border-color: var(--color-primary-hover);
+    color: var(--color-primary-hover);
   }
   .pagination-link:active {
-    border-color: var(--color-primary-active);
-  }
-  .pagination-link:focus-visible {
-    border-color: var(--color-primary);
-    outline: none;
+    color: var(--color-primary-active);
   }
   .pagination-link.active {
     color: var(--color-primary);
-    border-color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-thickness: 0.2rem;
+    text-underline-offset: 0.6rem;
   }
   .pagination-link.active:hover {
-    border-color: var(--color-primary-hover);
+    color: var(--color-primary-hover);
   }
   .pagination-link.active:active {
-    border-color: var(--color-primary-active);
+    color: var(--color-primary-active);
   }
   .pagination-link.is-disabled {
     color: var(--color-text-secondary);
     cursor: not-allowed;
-    border-color: var(--color-text-secondary);
   }
 </style>

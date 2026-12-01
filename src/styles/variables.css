@@ -4,11 +4,11 @@
   --color-primary: #357e97;
   --color-primary-hover: #2f8495;
   --color-primary-active: #277f8b;
-
   --color-text-base: #000000;
   --color-background-base: #ffffff;
   --color-text-secondary: #645f67;
   --color-background-secondary: #eeebf0;
+  --color-border: #e4e0e7;
 
   --font-size-small: 1.28rem;
   --font-size-medium: 1.6rem;
@@ -27,6 +27,7 @@
     'Roboto Mono', Consolas, Menlo, 'Courier New', monospace;
 
   --border: 0.2rem solid var(--color-text-base);
+  --border-subtle: 1px solid var(--color-border);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -37,6 +38,7 @@
     --color-background-base: #000000;
     --color-text-secondary: #9f9aa2;
     --color-background-secondary: #1a161d;
+    --color-border: #2e2933;
   }
 
   .astro-code,
