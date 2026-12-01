@@ -115,7 +115,8 @@ ol {
 ul {
   list-style: disc;
 }
-article li + li {
+article li + li,
+article li > :is(ul, ol) {
   margin-top: 0.5em;
 }
 ::marker {

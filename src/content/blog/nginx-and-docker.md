@@ -7,7 +7,6 @@ In this article, I will share how to configure and use Docker and NGINX for both
 
 ## Table of Contents
 
-- [Table of Contents](#table-of-contents)
 - [Docker](#docker)
   - [Command Line Instructions](#command-line-instructions)
   - [Backend](#backend)
