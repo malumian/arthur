@@ -9,7 +9,6 @@
 
   .visually-hidden:focus {
     position: unset !important;
-    outline: none;
   }
 
   .skip-link {
@@ -19,5 +18,9 @@
     text-decoration: none;
     text-align: center;
     background-color: var(--color-primary);
+  }
+
+  .skip-link:focus-visible {
+    outline: none;
   }
 </style>

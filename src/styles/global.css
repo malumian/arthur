@@ -4,13 +4,8 @@
   box-sizing: border-box;
 }
 
-*:focus {
-  outline: none;
-}
-
 *:focus-visible {
-  outline: 0.2rem solid var(--color-primary);
-  outline-offset: 0.4rem;
+  outline: 2px solid var(--color-primary);
 }
 
 * {
