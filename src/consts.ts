@@ -32,37 +32,30 @@ export const SOCIALS = [
   {
     name: 'GitHub',
     link: 'https://github.com/amalumian',
-    icon: 'github',
   },
   {
     name: 'LinkedIn',
     link: 'https://www.linkedin.com/in/amalumian',
-    icon: 'linkedin',
   },
   {
     name: 'Facebook',
     link: 'https://www.facebook.com/amalumian',
-    icon: 'facebook',
   },
   {
     name: 'Twitter',
     link: 'https://twitter.com/amalumian',
-    icon: 'twitter',
   },
   {
     name: 'Telegram',
     link: 'https://t.me/amalumian',
-    icon: 'telegram',
   },
   {
     name: 'YouTube',
     link: 'https://www.youtube.com/@amalumian',
-    icon: 'youtube',
   },
   {
     name: 'RSS',
     link: '/rss.xml',
-    icon: 'rss',
   },
 ];
 

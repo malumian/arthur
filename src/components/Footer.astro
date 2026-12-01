@@ -1,6 +1,4 @@
 ---
-import Icon from './Icon.astro';
-
 import {SOCIALS} from '@/consts';
 ---
 
@@ -9,16 +7,14 @@ import {SOCIALS} from '@/consts';
     <ul class='list'>
       {
         SOCIALS.map((link) => (
-          <li class='list-item'>
+          <li>
             <a
               class='link'
               href={link.link}
-              title={link.name}
-              aria-label={link.name}
               target='_blank'
               rel='noopener noreferrer'
             >
-              <Icon class='link-icon' iconName={link.icon} />
+              {link.name}
             </a>
           </li>
         ))
@@ -50,7 +46,7 @@ import {SOCIALS} from '@/consts';
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2rem;
+    gap: 1rem;
     border-top: var(--border-subtle);
   }
 
@@ -58,22 +54,25 @@ import {SOCIALS} from '@/consts';
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    align-items: center;
-    gap: 1rem;
+    gap: 0.5rem 2rem;
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
   .link {
-    display: block;
+    color: var(--color-text-base);
+    text-decoration: none;
   }
-
-  .link-icon {
-    display: block;
+  .link:hover {
+    color: var(--color-primary-hover);
+  }
+  .link:active {
+    color: var(--color-primary-active);
   }
 
   .copyright {
     margin: 0;
+    color: var(--color-text-secondary);
   }
 </style>
