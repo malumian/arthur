@@ -181,6 +181,7 @@ pre {
   border-radius: var(--radius-m);
   font-family: var(--font-family-monospace);
   font-size: 0.9em;
+  line-height: var(--line-height-code);
 }
 pre > code {
   all: unset;

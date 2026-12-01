@@ -34,8 +34,8 @@ export default defineConfig({
     ],
     shikiConfig: {
       themes: {
-        light: 'github-light-default',
-        dark: 'github-dark-default',
+        light: 'one-light',
+        dark: 'one-dark-pro',
       },
     },
     remarkPlugins: [remarkReadingTime],
