@@ -38,8 +38,8 @@ main {
   display: flex;
   flex-direction: column;
   margin: 0 auto;
-  padding: 0 1.25rem;
-  max-width: 760px;
+  padding: 0 var(--space-m) var(--space-xl);
+  max-width: calc(720px + 2 * var(--space-m));
   width: 100%;
 }
 
@@ -54,7 +54,7 @@ h6 {
   text-wrap: balance;
 }
 h1 {
-  margin: 1.25rem 0;
+  margin: var(--space-l) 0 var(--space-m);
   font-size: var(--font-size-heading-1);
   line-height: var(--line-height-heading-1);
   text-transform: uppercase;
@@ -107,6 +107,9 @@ p {
   margin: 0 0 1em;
   text-wrap: pretty;
 }
+p:last-child {
+  margin-bottom: 0;
+}
 
 @media (max-width: 30rem) {
   article p {
@@ -140,7 +143,7 @@ img {
 }
 
 figure {
-  margin: 1.25rem 0;
+  margin: var(--space-l) 0;
 }
 
 svg {
@@ -157,7 +160,7 @@ code {
   font-size: 0.9em;
 }
 pre {
-  padding: 0.9375rem;
+  padding: var(--space-s);
   font-family: var(--font-family-monospace);
   font-size: 0.9em;
 }
@@ -167,8 +170,8 @@ pre > code {
 
 blockquote {
   border-left: 0.25rem solid var(--color-primary);
-  padding: 0 0 0 1.25rem;
-  margin: 0;
+  padding: 0 0 0 var(--space-s);
+  margin: 0 0 1em;
   font-size: var(--font-size-default);
 }
 

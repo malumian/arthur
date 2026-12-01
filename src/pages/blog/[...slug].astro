@@ -66,14 +66,18 @@ const excerpt = createExcerpt(post.body);
 </Default>
 
 <style>
+  h1 {
+    margin-bottom: var(--space-xs);
+  }
+
   .details {
     display: flex;
     flex-wrap: wrap;
     color: var(--color-text-secondary);
     list-style: none;
     padding: 0;
-    margin: 1.25rem 0;
-    gap: 0.625rem;
+    margin: 0 0 var(--space-l);
+    gap: var(--space-xs);
     row-gap: 0;
   }
 
@@ -83,7 +87,7 @@ const excerpt = createExcerpt(post.body);
   .detail::after {
     content: '·';
     position: absolute;
-    right: -0.3125rem;
+    right: calc(var(--space-xs) / -2);
     top: 0;
     transform: translate(50%, 0);
   }
@@ -92,7 +96,7 @@ const excerpt = createExcerpt(post.body);
   }
 
   .posts-nav {
-    margin-bottom: 1.25rem;
+    margin-top: var(--space-xl);
   }
   .posts-nav::after {
     content: '';
