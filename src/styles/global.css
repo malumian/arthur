@@ -49,11 +49,14 @@ h3,
 h4,
 h5,
 h6 {
-  margin: 1.25rem 0 0 0;
+  margin: 1.5em 0 0.5em;
   line-height: 1.2;
+  text-wrap: balance;
 }
 h1 {
+  margin: 1.25rem 0;
   font-size: var(--font-size-heading-1);
+  line-height: var(--line-height-heading-1);
   text-transform: uppercase;
 }
 h2 {
@@ -101,11 +104,14 @@ sup a {
 }
 
 p {
-  margin-bottom: 1em;
+  margin: 0 0 1em;
+  text-wrap: pretty;
 }
 
-article p {
-  hyphens: auto;
+@media (max-width: 30rem) {
+  article p {
+    hyphens: auto;
+  }
 }
 
 ul {
@@ -148,10 +154,12 @@ video {
 code {
   background-color: var(--color-background-secondary);
   font-family: var(--font-family-monospace);
+  font-size: 0.9em;
 }
 pre {
   padding: 0.9375rem;
   font-family: var(--font-family-monospace);
+  font-size: 0.9em;
 }
 pre > code {
   all: unset;
@@ -167,12 +175,6 @@ blockquote {
 hr {
   border: none;
   border-top: var(--border-subtle);
-}
-
-@media (max-width: 760px) {
-  html {
-    font-size: 80%;
-  }
 }
 
 /* SR ONLY */
