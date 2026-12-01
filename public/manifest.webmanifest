@@ -4,6 +4,8 @@
   "display": "standalone",
   "description": "This is the personal website of Arthur Malumian, a software engineer who loves web technologies.",
   "start_url": "/",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
   "icons": [
     {
       "src": "/favicons/icon-192.png",

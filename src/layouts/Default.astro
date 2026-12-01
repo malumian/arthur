@@ -4,7 +4,6 @@ import type {ImageMetadata} from 'astro';
 import Head from '@/components/Head.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
-import Sprite from '@/components/Sprite.astro';
 
 interface Props {
   title: string;
@@ -28,7 +27,6 @@ const {title, description, date, image, lang} = Astro.props;
     />
   </head>
   <body>
-    <Sprite />
     <Header />
     <main id='content'>
       <slot />

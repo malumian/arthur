@@ -1,6 +1,6 @@
 ---
 import HeaderLink from './HeaderLink.astro';
-import Icon from './Icon.astro';
+import Logo from './Logo.astro';
 import SkipLink from './SkipLink.astro';
 
 import {ROUTES} from '@/consts';
@@ -9,8 +9,8 @@ import {ROUTES} from '@/consts';
 <header class='header'>
   <div class='wrapper'>
     <SkipLink />
-    <a href='/' aria-label='Logo: Arthur Malumian'>
-      <Icon class='logo-icon' iconName='logo' width='95' height='48' />
+    <a class='logo' href='/' aria-label='Arthur Malumian'>
+      <Logo />
     </a>
     <nav>
       <ul class='nav-list'>
@@ -44,8 +44,15 @@ import {ROUTES} from '@/consts';
     border-bottom: var(--border-subtle);
   }
 
-  .logo-icon {
-    display: block;
+  .logo {
+    color: var(--color-text-base);
+    text-decoration: none;
+  }
+  .logo:hover {
+    color: var(--color-primary-hover);
+  }
+  .logo:active {
+    color: var(--color-primary-active);
   }
 
   .nav-list {

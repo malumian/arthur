@@ -90,16 +90,6 @@ a:active {
   color: var(--color-primary-active);
 }
 
-a svg {
-  fill: var(--color-text-base);
-}
-a svg:hover {
-  fill: var(--color-primary-hover);
-}
-a svg:active {
-  fill: var(--color-primary-active);
-}
-
 sup a {
   text-decoration: none;
 }
