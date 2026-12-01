@@ -1,14 +1,14 @@
 :root {
   color-scheme: light;
 
-  --color-primary: #357e97;
-  --color-primary-hover: #2f8495;
-  --color-primary-active: #277f8b;
-  --color-text-base: #000000;
-  --color-background-base: #ffffff;
-  --color-text-secondary: #645f67;
-  --color-background-secondary: #eeebf0;
-  --color-border: #e4e0e7;
+  --color-primary: oklch(50% 0.15 255);
+  --color-primary-hover: oklch(44% 0.14 255);
+  --color-primary-active: oklch(40% 0.13 255);
+  --color-text-base: oklch(20% 0.012 255);
+  --color-background-base: oklch(100% 0 0);
+  --color-text-secondary: oklch(48% 0.018 255);
+  --color-background-secondary: oklch(96% 0.006 255);
+  --color-border: oklch(91% 0.01 255);
 
   --font-size-small: clamp(0.6944rem, 0.6177rem + 0.3838vw, 0.8rem);
   --font-size-medium: clamp(0.8333rem, 0.7121rem + 0.6061vw, 1rem);
@@ -43,11 +43,14 @@
   :root {
     color-scheme: dark;
 
-    --color-text-base: #ffffff;
-    --color-background-base: #000000;
-    --color-text-secondary: #9f9aa2;
-    --color-background-secondary: #1a161d;
-    --color-border: #2e2933;
+    --color-primary: oklch(74% 0.11 255);
+    --color-primary-hover: oklch(80% 0.09 255);
+    --color-primary-active: oklch(84% 0.075 255);
+    --color-text-base: oklch(92% 0.008 255);
+    --color-background-base: oklch(16% 0.012 255);
+    --color-text-secondary: oklch(70% 0.016 255);
+    --color-background-secondary: oklch(22% 0.014 255);
+    --color-border: oklch(30% 0.016 255);
   }
 
   .astro-code,

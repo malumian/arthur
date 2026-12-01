@@ -61,20 +61,20 @@ const formattedTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
 />
 <meta
   name='theme-color'
-  content='#000000'
+  content='#0a0e12'
   media='(prefers-color-scheme: dark)'
 />
 
 <style is:inline>
   :root {
     color-scheme: light;
-    background-color: #ffffff;
+    background-color: oklch(100% 0 0);
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
       color-scheme: dark;
-      background-color: #000000;
+      background-color: oklch(16% 0.012 255);
     }
   }
 </style>
