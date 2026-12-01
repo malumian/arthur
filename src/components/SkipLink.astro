@@ -1,25 +1,19 @@
-<a href='#content' class='skip-link visually-hidden'>Skip to main content</a>
+<a href='#content' class='skip-link'>Skip to main content</a>
 
 <style>
-  .visually-hidden {
-    position: absolute !important;
-    overflow: hidden;
-    clip: rect(1px, 1px, 1px, 1px);
-  }
-
-  .visually-hidden:focus {
-    position: unset !important;
-  }
-
   .skip-link {
-    display: block;
+    position: absolute;
+    top: calc(100% + var(--space-xs));
+    left: 0;
+    z-index: 1;
+    padding: var(--space-2xs) var(--space-s);
+    border-radius: var(--radius-s);
     color: var(--color-background-base);
     text-decoration: none;
-    text-align: center;
     background-color: var(--color-primary);
   }
 
-  .skip-link:focus-visible {
-    outline: none;
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
   }
 </style>

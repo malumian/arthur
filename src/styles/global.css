@@ -5,8 +5,8 @@
 }
 
 *:focus-visible {
-  outline: 2px solid var(--color-primary);
-  border-radius: var(--radius-s);
+  outline: 2px dotted var(--color-primary);
+  outline-offset: 3px;
 }
 
 * {
@@ -51,7 +51,7 @@ h4,
 h5,
 h6 {
   margin: 1.5em 0 0.5em;
-  line-height: 1.2;
+  line-height: var(--line-height-heading);
   text-wrap: balance;
 }
 h1 {
@@ -132,11 +132,6 @@ article li + li {
   color: var(--color-text-secondary);
 }
 
-textarea {
-  width: 100%;
-  font-size: var(--font-size-default);
-}
-
 table {
   width: 100%;
 }
@@ -197,23 +192,4 @@ blockquote {
 hr {
   border: none;
   border-top: var(--border-subtle);
-}
-
-/* SR ONLY */
-.sr-only {
-  border: 0;
-  padding: 0;
-  margin: 0;
-  position: absolute !important;
-  height: 1px;
-  width: 1px;
-  overflow: hidden;
-  /* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
-  clip: rect(1px 1px 1px 1px);
-  /* maybe deprecated but we need to support legacy browsers */
-  clip: rect(1px, 1px, 1px, 1px);
-  /* modern browsers, clip-path works inwards from each corner */
-  clip-path: inset(50%);
-  /* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
-  white-space: nowrap;
 }

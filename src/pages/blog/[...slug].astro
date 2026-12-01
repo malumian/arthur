@@ -47,8 +47,8 @@ const excerpt = createExcerpt(post.body);
     <div class='posts-nav'>
       {
         previousPost && (
-          <div class='posts-nav-item posts-nav-item-prev'>
-            <a class='posts-nav-link' href={`/blog/${previousPost.id}/`}>
+          <div class='posts-nav-item'>
+            <a href={`/blog/${previousPost.id}/`}>
               &#8592;&nbsp;{previousPost.data.title}
             </a>
           </div>
@@ -99,22 +99,15 @@ const excerpt = createExcerpt(post.body);
   }
 
   .posts-nav {
+    display: flex;
+    gap: var(--space-m);
     margin-top: var(--space-xl);
-  }
-  .posts-nav::after {
-    content: '';
-    display: table;
-    clear: both;
   }
 
   .posts-nav-item {
-    width: 50%;
-  }
-  .posts-nav-item-prev {
-    float: left;
+    flex: 1;
   }
   .posts-nav-item-next {
-    float: right;
     text-align: right;
   }
 </style>

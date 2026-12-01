@@ -10,7 +10,6 @@
   --color-background-secondary: oklch(96% 0.006 255);
   --color-border: oklch(91% 0.01 255);
 
-  --font-size-small: clamp(0.6944rem, 0.6177rem + 0.3838vw, 0.8rem);
   --font-size-medium: clamp(0.8333rem, 0.7121rem + 0.6061vw, 1rem);
   --font-size-default: clamp(1rem, 0.8182rem + 0.9091vw, 1.25rem);
   --font-size-heading-4: clamp(1.2rem, 0.9364rem + 1.3182vw, 1.5625rem);
@@ -19,6 +18,7 @@
   --font-size-heading-1: clamp(2.0736rem, 1.3622rem + 3.5569vw, 3.0518rem);
 
   --line-height-default: 1.6;
+  --line-height-heading: 1.2;
   --line-height-heading-1: 1.1;
   --line-height-code: 1.4;
 
@@ -39,7 +39,6 @@
   --font-family-monospace:
     ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 
-  --border: 0.125rem solid var(--color-text-base);
   --border-subtle: 1px solid var(--color-border);
 }
 
