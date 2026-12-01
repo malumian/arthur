@@ -2,8 +2,15 @@ import MarkdownIt from 'markdown-it';
 
 const parser = new MarkdownIt();
 
+const decodeEntities = (str) =>
+  str
+    .replaceAll('&quot;', '"')
+    .replaceAll('&lt;', '<')
+    .replaceAll('&gt;', '>')
+    .replaceAll('&amp;', '&');
+
 export const createExcerpt = (body) => {
-  return `${parser
+  const text = parser
     .render(body)
     .split('\n')
     .slice(0, 6)
@@ -11,6 +18,7 @@ export const createExcerpt = (body) => {
       return str.replace(/<\/?[^>]+(>|$)/g, '').split('\n');
     })
     .flat()
-    .join(' ')
-    .substring(0, 200)}...`;
+    .join(' ');
+
+  return `${decodeEntities(text).substring(0, 200)}...`;
 };
