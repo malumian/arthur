@@ -156,7 +156,7 @@ video {
 }
 
 code {
-  background-color: var(--color-background-secondary);
+  background-color: var(--color-background-code);
   padding: 0.1em 0.3em;
   border-radius: var(--radius-s);
   font-family: var(--font-family-monospace);
