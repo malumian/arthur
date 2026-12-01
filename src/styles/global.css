@@ -83,9 +83,8 @@ a {
   text-decoration-style: solid;
   text-decoration-line: underline;
   text-decoration-skip-ink: auto;
-  text-decoration-thickness: auto;
-  text-underline-offset: 0.1rem;
-  text-underline-position: from-font;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
 }
 a:hover {
   color: var(--color-primary-hover);
