@@ -5,7 +5,6 @@ import {SITE_TITLE} from '@/consts';
 import FallbackImage from '@/assets/arthur-malumian.jpg';
 
 import '@/styles/variables.css';
-import '@/styles/fonts.css';
 import '@/styles/global.css';
 
 interface Props {
@@ -84,70 +83,6 @@ const formattedTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
 <link rel='apple-touch-icon' href='/favicons/apple-touch-icon.png' />
 <link rel='icon' href='/favicons/icon.svg' type='image/svg+xml' />
 <link rel='manifest' href='/manifest.webmanifest' />
-
-<link
-  rel='preload'
-  href='/fonts/monospace/robotomono-regular.woff2'
-  as='font'
-  type='font/woff2'
-  crossorigin
-/>
-<link
-  rel='preload'
-  href='/fonts/monospace/robotomono-bold.woff2'
-  as='font'
-  type='font/woff2'
-  crossorigin
-/>
-<link
-  rel='preload'
-  href='/fonts/monospace/robotomono-italic.woff2'
-  as='font'
-  type='font/woff2'
-  crossorigin
-/>
-<link
-  rel='preload'
-  href='/fonts/sans-serif/roboto-regular.woff2'
-  as='font'
-  type='font/woff2'
-  crossorigin
-/>
-<link
-  rel='preload'
-  href='/fonts/sans-serif/roboto-bold.woff2'
-  as='font'
-  type='font/woff2'
-  crossorigin
-/>
-<link
-  rel='preload'
-  href='/fonts/sans-serif/roboto-italic.woff2'
-  as='font'
-  type='font/woff2'
-  crossorigin
-/>
-<link
-  rel='preload'
-  href='/fonts/sans-serif/robotocondensed-regular.woff2'
-  as='font'
-  type='font/woff2'
-  crossorigin
-/>
-<link
-  rel='preload'
-  href='/fonts/sans-serif/robotocondensed-bold.woff2'
-  as='font'
-  type='font/woff2'
-  crossorigin
-/>
-<link
-  rel='preload'
-  href='/fonts/sans-serif/robotocondensed-italic.woff2'
-  as='font'
-  type='font/woff2'
-  crossorigin
-/>
 
 <link rel='canonical' href={canonicalURL} />
 
