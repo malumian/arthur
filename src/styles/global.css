@@ -118,8 +118,18 @@ p:last-child {
   }
 }
 
+ul,
+ol {
+  padding-left: 1.5em;
+}
 ul {
-  list-style: square;
+  list-style: disc;
+}
+article li + li {
+  margin-top: 0.5em;
+}
+::marker {
+  color: var(--color-text-secondary);
 }
 
 textarea {
