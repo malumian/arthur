@@ -51,7 +51,9 @@ const getPageUrl = (pageNumber: number) => {
               <a class='post-link' href={`/blog/${post.id}/`}>
                 <FormattedDate class='post-date' date={post.data.date} />
                 <h2 class='post-heading'>{post.data.title}</h2>
-                <p class='post-excerpt'>{excerpt}</p>
+                <p class='post-excerpt' lang={post.data.lang}>
+                  {excerpt}
+                </p>
               </a>
             </article>
           );

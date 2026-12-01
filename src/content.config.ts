@@ -7,6 +7,7 @@ const blog = defineCollection({
     z.object({
       title: z.string(),
       date: z.coerce.date(),
+      lang: z.string().optional(),
     }),
 });
 

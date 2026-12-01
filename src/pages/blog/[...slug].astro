@@ -25,12 +25,12 @@ const currentPostIndex = posts.findIndex((p) => p.id === post.id);
 const previousPost =
   currentPostIndex < posts.length - 1 ? posts[currentPostIndex + 1] : null;
 const nextPost = currentPostIndex > 0 ? posts[currentPostIndex - 1] : null;
-const {title, date} = post.data;
+const {title, date, lang} = post.data;
 const minutesReadNumber = parseInt(minutesRead, 10);
 const excerpt = createExcerpt(post.body);
 ---
 
-<Default title={title} description={excerpt} date={date}>
+<Default title={title} description={excerpt} date={date} lang={lang}>
   <article>
     <header>
       <h1>{title}</h1>
@@ -41,7 +41,9 @@ const excerpt = createExcerpt(post.body);
         <li class='detail'>{minutesReadNumber} minutes to read</li>
       </ul>
     </header>
-    <Content />
+    <div lang={lang}>
+      <Content />
+    </div>
     <div class='posts-nav'>
       {
         previousPost && (

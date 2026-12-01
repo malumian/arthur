@@ -12,14 +12,21 @@ interface Props {
   description: string;
   date?: Date;
   image?: ImageMetadata;
+  lang?: string;
 }
-const {title, description, date, image} = Astro.props;
+const {title, description, date, image, lang} = Astro.props;
 ---
 
 <!doctype html>
 <html lang='en-US'>
   <head>
-    <Head title={title} description={description} date={date} image={image} />
+    <Head
+      title={title}
+      description={description}
+      date={date}
+      image={image}
+      lang={lang}
+    />
   </head>
   <body>
     <Sprite />

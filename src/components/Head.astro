@@ -12,11 +12,13 @@ interface Props {
   description: string;
   date?: Date;
   image?: ImageMetadata;
+  lang?: string;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const {title, description, date, image = FallbackImage} = Astro.props;
+const {title, description, date, image = FallbackImage, lang} = Astro.props;
+const locale = lang === 'ru' ? 'ru_RU' : 'en_US';
 const formattedTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
 ---
 
@@ -96,7 +98,7 @@ const formattedTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
 <meta property='og:title' content={formattedTitle} />
 <meta property='og:description' content={description} />
 <meta property='og:image' content={new URL(image.src, Astro.url)} />
-<meta property='og:locale' content='en_US' />
+<meta property='og:locale' content={locale} />
 <meta property='og:site_name' content={Astro.url.host} />
 
 <meta property='twitter:card' content='summary' />
