@@ -78,20 +78,17 @@ b {
 a {
   color: var(--color-primary);
   text-decoration-style: solid;
-  text-decoration-line: underline;
+  text-decoration-line: none;
   text-decoration-skip-ink: auto;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
 }
 a:hover {
   color: var(--color-primary-hover);
+  text-decoration-line: underline;
 }
 a:active {
   color: var(--color-primary-active);
-}
-
-sup a {
-  text-decoration: none;
 }
 
 p {
