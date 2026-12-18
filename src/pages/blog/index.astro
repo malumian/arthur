@@ -1,0 +1,28 @@
+---
+import type {Page} from 'astro';
+import {getCollection} from 'astro:content';
+
+import Blog from '@/layouts/Blog.astro';
+import {BLOG_POSTS_PER_PAGE, PAGES_METADATA} from '@/consts';
+
+const allPosts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const paginatedPosts = allPosts.slice(0, BLOG_POSTS_PER_PAGE);
+const lastPage = Math.ceil(allPosts.length / BLOG_POSTS_PER_PAGE);
+const total = allPosts.length;
+const page = {
+  currentPage: 1,
+  lastPage,
+  total,
+} as Page;
+
+const {title, description} = PAGES_METADATA.blog;
+---
+
+<Blog
+  title={title}
+  description={description}
+  posts={paginatedPosts}
+  page={page}
+/>

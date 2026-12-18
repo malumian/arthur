@@ -1,0 +1,183 @@
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+}
+
+*:focus-visible {
+  outline: 2px dotted var(--color-primary);
+  outline-offset: 3px;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background-color: var(--color-background-base);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  font-family: var(--font-family-sans-serif);
+  line-height: var(--line-height-default);
+  font-size: var(--font-size-default);
+  color: var(--color-text-base);
+  text-align: left;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-background-base);
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  padding: 0 var(--space-m) var(--space-xl);
+  max-width: calc(720px + 2 * var(--space-m));
+  width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 1.5em 0 0.5em;
+  line-height: var(--line-height-heading);
+  text-wrap: balance;
+}
+h1 {
+  margin: var(--space-l) 0 var(--space-m);
+  font-size: var(--font-size-heading-1);
+  line-height: var(--line-height-heading-1);
+  text-transform: uppercase;
+}
+h2 {
+  font-size: var(--font-size-heading-2);
+}
+h3 {
+  font-size: var(--font-size-heading-3);
+}
+h4 {
+  font-size: var(--font-size-heading-4);
+}
+
+strong,
+b {
+  font-weight: 700;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration-style: solid;
+  text-decoration-line: none;
+  text-decoration-skip-ink: auto;
+  text-decoration-thickness: 0.0625em;
+  text-underline-offset: 0.25em;
+}
+a:hover {
+  color: var(--color-primary-hover);
+  text-decoration-line: underline;
+}
+a:active {
+  color: var(--color-primary-active);
+}
+
+p {
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 30rem) {
+  article p {
+    hyphens: auto;
+  }
+}
+
+ul,
+ol {
+  padding-left: 1.5em;
+}
+ul {
+  list-style: disc;
+}
+article li + li,
+article li > :is(ul, ol) {
+  margin-top: 0.5em;
+}
+::marker {
+  color: var(--color-text-secondary);
+}
+
+table {
+  width: 100%;
+}
+
+img {
+  display: block;
+  border-radius: var(--radius-m);
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 80vh;
+  max-height: 80svh;
+  margin-inline: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+figure {
+  margin: var(--space-l) 0;
+}
+
+svg {
+  fill: currentColor;
+}
+
+video {
+  display: block;
+  border-radius: var(--radius-m);
+  width: 100%;
+  height: auto;
+}
+
+code {
+  background-color: var(--color-background-code);
+  padding: 0.1em 0.3em;
+  border-radius: var(--radius-s);
+  font-family: var(--font-family-monospace);
+  font-size: 0.9em;
+}
+pre {
+  padding: var(--space-s);
+  border-radius: var(--radius-m);
+  font-family: var(--font-family-monospace);
+  font-size: 0.9em;
+  line-height: var(--line-height-code);
+}
+pre > code {
+  all: unset;
+}
+
+blockquote {
+  border-left: 0.25rem solid var(--color-primary);
+  padding: 0 0 0 var(--space-s);
+  margin: 0 0 1em;
+  font-size: var(--font-size-default);
+}
+
+hr {
+  border: none;
+  border-top: var(--border-subtle);
+}

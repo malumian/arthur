@@ -1,0 +1,19 @@
+<a href='#content' class='skip-link'>Skip to main content</a>
+
+<style>
+  .skip-link {
+    position: absolute;
+    top: calc(100% + var(--space-xs));
+    left: 0;
+    z-index: 1;
+    padding: var(--space-2xs) var(--space-s);
+    border-radius: var(--radius-s);
+    color: var(--color-background-base);
+    text-decoration: none;
+    background-color: var(--color-primary);
+  }
+
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+  }
+</style>

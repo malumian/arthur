@@ -1,0 +1,197 @@
+---
+import type {Page} from 'astro';
+import {type CollectionEntry} from 'astro:content';
+
+import Default from '@/layouts/Default.astro';
+import FormattedDate from '@/components/FormattedDate.astro';
+import {createExcerpt} from '@/utils/create-excerpt';
+import {BLOG_POSTS_PER_PAGE} from '@/consts';
+
+type BlogPost = CollectionEntry<'blog'>;
+
+interface Props {
+  title: string;
+  description: string;
+  posts: BlogPost[];
+  page: Page<BlogPost>;
+}
+
+const {
+  title,
+  description,
+  posts,
+  page: {currentPage, lastPage, total},
+} = Astro.props;
+
+const range = 2;
+const start = Math.max(1, currentPage - range);
+const end = Math.min(lastPage, currentPage + range);
+const pageNumbers = Array.from({length: end - start + 1}, (_, i) => start + i);
+
+const getPageUrl = (pageNumber: number) => {
+  return pageNumber === 1 ? '/blog/' : `/blog/page/${pageNumber}/`;
+};
+---
+
+<Default title={title} description={description}>
+  <section class='blog'>
+    <h1>{title}</h1>
+    <div class='posts-count'>
+      {
+        `Showing ${(currentPage - 1) * BLOG_POSTS_PER_PAGE + 1}–${Math.min(currentPage * BLOG_POSTS_PER_PAGE, total)} of ${total} posts`
+      }
+    </div>
+    <div class='posts-list'>
+      {
+        posts.map((post: BlogPost) => {
+          const excerpt = createExcerpt(post.body);
+
+          return (
+            <article class='post'>
+              <FormattedDate class='post-date' date={post.data.date} />
+              <h2 class='post-heading'>
+                <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+              </h2>
+              <p class='post-excerpt' lang={post.data.lang}>
+                {excerpt}
+              </p>
+            </article>
+          );
+        })
+      }
+    </div>
+    <nav aria-label='Pagination' class='pagination'>
+      {
+        currentPage > 1 && (
+          <a
+            class='pagination-link pagination-previous'
+            href={getPageUrl(currentPage - 1)}
+          >
+            &#8592;&nbsp;Previous
+          </a>
+        )
+      }
+      <ol class='pagination-pages'>
+        {
+          pageNumbers.map((pageNumber) => (
+            <li>
+              {currentPage === pageNumber ? (
+                <span aria-current='page' class='pagination-link'>
+                  {pageNumber}
+                </span>
+              ) : (
+                <a class='pagination-link' href={getPageUrl(pageNumber)}>
+                  {pageNumber}
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+      {
+        currentPage < lastPage && (
+          <a
+            class='pagination-link pagination-next'
+            href={getPageUrl(currentPage + 1)}
+          >
+            Next&nbsp;&#8594;
+          </a>
+        )
+      }
+    </nav>
+  </section>
+</Default>
+
+<style>
+  h1 {
+    margin-bottom: var(--space-xs);
+  }
+
+  .blog {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .posts-count {
+    margin: 0 0 var(--space-l);
+    line-height: 1;
+    font-size: var(--font-size-medium);
+  }
+
+  .posts-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+  .posts-list > article + article {
+    padding-top: var(--space-m);
+    border-top: var(--border-subtle);
+  }
+
+  .post {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .post-heading {
+    margin: 0;
+    font-size: var(--font-size-heading-3);
+  }
+
+  .post-date {
+    font-size: var(--font-size-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-secondary);
+  }
+
+  .post-excerpt {
+    margin: 0;
+    hyphens: none;
+    text-align: left;
+  }
+
+  .pagination {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: var(--space-m);
+    margin: var(--space-xl) 0 0;
+    font-size: var(--font-size-medium);
+    line-height: 1;
+    text-align: center;
+  }
+
+  .pagination-pages {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pagination-link {
+    display: block;
+    line-height: 1;
+    padding: var(--space-3xs) var(--space-2xs);
+  }
+  .pagination > a {
+    padding-inline: 0;
+  }
+  .pagination-previous {
+    grid-column: 1;
+    justify-self: start;
+  }
+  .pagination-next {
+    grid-column: 3;
+    justify-self: end;
+  }
+</style>

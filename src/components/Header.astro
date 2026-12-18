@@ -1,0 +1,65 @@
+---
+import HeaderLink from './HeaderLink.astro';
+import Logo from './Logo.astro';
+import SkipLink from './SkipLink.astro';
+
+import {ROUTES} from '@/consts';
+---
+
+<header class='header'>
+  <div class='wrapper'>
+    <SkipLink />
+    <a class='logo' href='/' aria-label='Arthur Malumian'>
+      <Logo />
+    </a>
+    <nav>
+      <ul class='nav-list'>
+        {
+          ROUTES.map((route) => (
+            <li class='nav-item'>
+              <HeaderLink href={route.link}>{route.name}</HeaderLink>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    padding: 0 var(--space-m);
+  }
+
+  .wrapper {
+    position: relative;
+    margin: 0 auto;
+    padding: var(--space-m) 0;
+    max-width: 720px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-m);
+    border-bottom: var(--border-subtle);
+  }
+
+  .logo {
+    color: var(--color-text-base);
+    text-decoration: none;
+  }
+  .logo:hover {
+    color: var(--color-primary-hover);
+  }
+  .logo:active {
+    color: var(--color-primary-active);
+  }
+
+  .nav-list {
+    display: flex;
+    margin: 0;
+    list-style: none;
+    padding: 0;
+    gap: var(--space-m);
+  }
+</style>

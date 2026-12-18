@@ -1,0 +1,69 @@
+---
+import {SOCIALS} from '@/consts';
+---
+
+<footer class='footer'>
+  <div class='wrapper'>
+    <ul class='list'>
+      {
+        SOCIALS.map((link) => (
+          <li>
+            <a
+              class='link'
+              href={link.link}
+              target='_blank'
+              rel='noopener noreferrer'
+            >
+              {link.name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <a
+      class='link'
+      href='https://github.com/malumian/arthur/blob/main/LICENSE'
+      target='_blank'
+      rel='noopener noreferrer'>MIT License</a
+    >
+  </div>
+</footer>
+
+<style>
+  .footer {
+    font-size: var(--font-size-medium);
+    padding: 0 var(--space-m);
+  }
+
+  .wrapper {
+    margin: 0 auto;
+    padding: var(--space-m) 0;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--space-m);
+    border-top: var(--border-subtle);
+  }
+
+  .list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: start;
+    gap: var(--space-2xs) var(--space-m);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .link {
+    color: var(--color-text-base);
+    text-decoration: none;
+  }
+  .link:hover {
+    color: var(--color-primary-hover);
+  }
+  .link:active {
+    color: var(--color-primary-active);
+  }
+</style>

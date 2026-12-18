@@ -1,0 +1,114 @@
+---
+import {type CollectionEntry, getCollection, render} from 'astro:content';
+
+import FormattedDate from '@/components/FormattedDate.astro';
+import Default from '@/layouts/Default.astro';
+import {createExcerpt} from '@/utils/create-excerpt';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: {slug: post.id},
+    props: post,
+  }));
+}
+
+type Props = CollectionEntry<'blog'>;
+
+const post = Astro.props;
+const {Content, remarkPluginFrontmatter} = await render(post);
+const {minutesRead} = remarkPluginFrontmatter;
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const currentPostIndex = posts.findIndex((p) => p.id === post.id);
+const previousPost =
+  currentPostIndex < posts.length - 1 ? posts[currentPostIndex + 1] : null;
+const nextPost = currentPostIndex > 0 ? posts[currentPostIndex - 1] : null;
+const {title, date, lang} = post.data;
+const minutesReadNumber = parseInt(minutesRead, 10);
+const excerpt = createExcerpt(post.body);
+---
+
+<Default title={title} description={excerpt} date={date} lang={lang}>
+  <article>
+    <header>
+      <h1>{title}</h1>
+      <ul class='details'>
+        <li class='detail'>
+          <FormattedDate date={date} />
+        </li>
+        <li class='detail'>{minutesReadNumber} minutes to read</li>
+      </ul>
+    </header>
+    <div lang={lang}>
+      <Content />
+    </div>
+    <div class='posts-nav'>
+      {
+        previousPost && (
+          <div class='posts-nav-item'>
+            <a href={`/blog/${previousPost.id}/`}>
+              &#8592;&nbsp;{previousPost.data.title}
+            </a>
+          </div>
+        )
+      }
+      {
+        nextPost && (
+          <div class='posts-nav-item posts-nav-item-next'>
+            <a href={`/blog/${nextPost.id}/`}>
+              {nextPost.data.title}&nbsp;&#8594;
+            </a>
+          </div>
+        )
+      }
+    </div>
+  </article>
+</Default>
+
+<style>
+  h1 {
+    margin-bottom: var(--space-xs);
+  }
+
+  .details {
+    display: flex;
+    flex-wrap: wrap;
+    color: var(--color-text-secondary);
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-l);
+    gap: var(--space-xs);
+    row-gap: 0;
+  }
+
+  .detail {
+    position: relative;
+    margin: 0;
+  }
+  .detail::after {
+    content: '·';
+    position: absolute;
+    right: calc(var(--space-xs) / -2);
+    top: 0;
+    transform: translate(50%, 0);
+  }
+  .detail:last-child::after {
+    content: '';
+  }
+
+  .posts-nav {
+    display: flex;
+    gap: var(--space-m);
+    margin-top: var(--space-xl);
+    font-size: var(--font-size-medium);
+  }
+
+  .posts-nav-item {
+    flex: 1;
+  }
+  .posts-nav-item-next {
+    text-align: right;
+  }
+</style>

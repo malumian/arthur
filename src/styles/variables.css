@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light;
+
+  --color-primary: oklch(50% 0.15 255);
+  --color-primary-hover: oklch(44% 0.14 255);
+  --color-primary-active: oklch(40% 0.13 255);
+  --color-text-base: oklch(20% 0.012 255);
+  --color-background-base: oklch(100% 0 0);
+  --color-text-secondary: oklch(48% 0.018 255);
+  --color-border: oklch(91% 0.01 255);
+  --color-background-code: oklch(98.5% 0 0);
+
+  --font-size-medium: clamp(0.8333rem, 0.7121rem + 0.6061vw, 1rem);
+  --font-size-default: clamp(1rem, 0.8182rem + 0.9091vw, 1.25rem);
+  --font-size-heading-4: clamp(1.2rem, 0.9364rem + 1.3182vw, 1.5625rem);
+  --font-size-heading-3: clamp(1.44rem, 1.0668rem + 1.8659vw, 1.9531rem);
+  --font-size-heading-2: clamp(1.728rem, 1.2092rem + 2.5942vw, 2.4414rem);
+  --font-size-heading-1: clamp(2.0736rem, 1.3622rem + 3.5569vw, 3.0518rem);
+
+  --line-height-default: 1.6;
+  --line-height-heading: 1.2;
+  --line-height-heading-1: 1.1;
+  --line-height-code: 1.4;
+
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+
+  --radius-s: 0.25rem;
+  --radius-m: 0.5rem;
+
+  --font-family-sans-serif:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-family-monospace:
+    ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --border-subtle: 1px solid var(--color-border);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --color-primary: oklch(74% 0.11 255);
+    --color-primary-hover: oklch(80% 0.09 255);
+    --color-primary-active: oklch(84% 0.075 255);
+    --color-text-base: oklch(92% 0.008 255);
+    --color-background-base: oklch(16% 0.012 255);
+    --color-text-secondary: oklch(70% 0.016 255);
+    --color-border: oklch(30% 0.016 255);
+    --color-background-code: oklch(29.3% 0.016 264);
+  }
+
+  .astro-code,
+  .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+    /* Optional, if you also want font styles */
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
+}

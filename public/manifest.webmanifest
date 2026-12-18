@@ -1,0 +1,21 @@
+{
+  "name": "Arthur Malumian",
+  "short_name": "Arthur Malumian",
+  "display": "standalone",
+  "description": "This is the personal website of Arthur Malumian, a software engineer who loves web technologies.",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/favicons/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/favicons/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}
