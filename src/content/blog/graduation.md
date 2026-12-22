@@ -59,4 +59,4 @@ I also see a certain parallel between law and programming, since lawyers, like p
 
 That's my story.
 
-_I would like to thank my girlfriend (and future wife) Lisa for all her patience and support._
+_I would like to thank my girlfriend (and future wife) Liza for all her patience and support._
