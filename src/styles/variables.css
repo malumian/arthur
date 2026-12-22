@@ -10,6 +10,12 @@
   --color-border: oklch(91% 0.01 255);
   --color-background-code: oklch(98.5% 0 0);
 
+  --globe-ocean: #e5f3ff;
+  --globe-land: #d5d9de;
+  --globe-border: #ffffff;
+  --globe-home: #205fb5;
+  --globe-visited: #38bfa8;
+
   --font-size-medium: clamp(0.8333rem, 0.7121rem + 0.6061vw, 1rem);
   --font-size-default: clamp(1rem, 0.8182rem + 0.9091vw, 1.25rem);
   --font-size-heading-4: clamp(1.2rem, 0.9364rem + 1.3182vw, 1.5625rem);
@@ -47,6 +53,12 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
+
+    --globe-ocean: #172333;
+    --globe-land: #354152;
+    --globe-border: #0b1017;
+    --globe-home: #82b4f7;
+    --globe-visited: #5dd6bd;
 
     --color-primary: oklch(74% 0.11 255);
     --color-primary-hover: oklch(80% 0.09 255);

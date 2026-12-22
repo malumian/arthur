@@ -1,0 +1,106 @@
+---
+import {HOME_COUNTRY, VISITED_COUNTRIES} from '@/consts';
+
+const regions = new Intl.DisplayNames('en', {type: 'region'});
+const visited = VISITED_COUNTRIES.map((code) => regions.of(code)).join(', ');
+---
+
+<section aria-labelledby='places'>
+  <h2 id='places'>Places</h2>
+  <canvas
+    id='globe'
+    hidden
+    width='560'
+    height='560'
+    aria-label='World globe. Drag or use arrow keys to rotate. Press Home to reset.'
+    aria-describedby='countries'
+    role='img'
+    tabindex='0'></canvas>
+  <dl id='countries'>
+    <div>
+      <dt>Live here</dt>
+      <dd>{regions.of(HOME_COUNTRY)}</dd>
+    </div>
+    <div>
+      <dt>Visited</dt>
+      <dd>{visited}</dd>
+    </div>
+  </dl>
+</section>
+
+<script>
+  import {initGlobe} from '@/utils/globe';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('#globe');
+  if (canvas) initGlobe(canvas).catch(console.error);
+</script>
+
+<style>
+  section {
+    border-top: var(--border-subtle);
+    padding-top: var(--space-m);
+  }
+
+  h2 {
+    margin: 0 0 var(--space-s);
+    font-size: var(--font-size-heading-3);
+  }
+
+  canvas {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    border-radius: 50%;
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  canvas:not([hidden]) {
+    display: block;
+    margin: 0 auto var(--space-s);
+  }
+
+  canvas:active {
+    cursor: grabbing;
+  }
+
+  dl {
+    margin: 0;
+    font-size: var(--font-size-medium);
+  }
+
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-s);
+  }
+
+  dl div + div {
+    margin-top: var(--space-2xs);
+  }
+
+  dt {
+    white-space: nowrap;
+  }
+
+  dt::before {
+    content: '';
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-right: var(--space-2xs);
+    border-radius: var(--radius-s);
+    vertical-align: -0.125em;
+    background: var(--globe-home);
+  }
+
+  div + div dt::before {
+    background: var(--globe-visited);
+  }
+
+  dd {
+    margin: 0;
+    text-align: right;
+    color: var(--color-text-secondary);
+  }
+</style>

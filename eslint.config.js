@@ -1,4 +1,5 @@
 import eslintPluginAstro from 'eslint-plugin-astro';
+import {parser as typescriptParser} from 'typescript-eslint';
 import typescriptPlugin from '@typescript-eslint/eslint-plugin';
 import stylisticPlugin from '@stylistic/eslint-plugin';
 import importPlugin from 'eslint-plugin-import';
@@ -7,6 +8,10 @@ import jsPlugin from '@eslint/js';
 
 export default [
   ...eslintPluginAstro.configs.recommended,
+  {
+    files: ['**/*.ts'],
+    languageOptions: {parser: typescriptParser},
+  },
   {
     files: ['**/*.ts', '**/*.astro'],
     plugins: {

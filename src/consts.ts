@@ -28,6 +28,10 @@ export const ROUTES = [
   },
 ];
 
+// ISO 3166-1 alpha-2 country codes.
+export const HOME_COUNTRY = 'RU';
+export const VISITED_COUNTRIES = ['KR', 'KZ'];
+
 export const TELEGRAM_URL = 'https://t.me/amalumian';
 
 export const SOCIALS = [
