@@ -1,13 +1,11 @@
 ---
 import type {Page} from 'astro';
-import {getCollection} from 'astro:content';
 
 import Blog from '@/layouts/Blog.astro';
+import {getSortedPosts} from '@/utils/get-sorted-posts';
 import {BLOG_POSTS_PER_PAGE, PAGES_METADATA} from '@/consts';
 
-const allPosts = (await getCollection('blog')).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
+const allPosts = await getSortedPosts();
 const paginatedPosts = allPosts.slice(0, BLOG_POSTS_PER_PAGE);
 const lastPage = Math.ceil(allPosts.length / BLOG_POSTS_PER_PAGE);
 const total = allPosts.length;

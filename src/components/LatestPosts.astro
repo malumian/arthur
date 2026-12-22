@@ -1,0 +1,55 @@
+---
+import FormattedDate from '@/components/FormattedDate.astro';
+import {getSortedPosts} from '@/utils/get-sorted-posts';
+
+const posts = (await getSortedPosts()).slice(0, 3);
+---
+
+<section>
+  <h2>Latest posts</h2>
+  <ul>
+    {
+      posts.map(({id, data}) => (
+        <li>
+          <a href={`/blog/${id}/`}>{data.title}</a>
+          <FormattedDate date={data.date} month='short' />
+        </li>
+      ))
+    }
+  </ul>
+  <a href='/blog/'>View all posts &nbsp;&#8594;</a>
+</section>
+
+<style>
+  section {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-m);
+    border-top: var(--border-subtle);
+  }
+
+  h2 {
+    margin: 0 0 var(--space-2xs);
+    font-size: var(--font-size-heading-3);
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-s);
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-s);
+    padding-block: var(--space-xs);
+    border-bottom: var(--border-subtle);
+  }
+
+  li :global(time) {
+    white-space: nowrap;
+    font-size: var(--font-size-medium);
+    color: var(--color-text-secondary);
+  }
+</style>

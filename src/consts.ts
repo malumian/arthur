@@ -28,6 +28,8 @@ export const ROUTES = [
   },
 ];
 
+export const TELEGRAM_URL = 'https://t.me/amalumian';
+
 export const SOCIALS = [
   {
     name: 'GitHub',
@@ -47,7 +49,7 @@ export const SOCIALS = [
   },
   {
     name: 'Telegram',
-    link: 'https://t.me/amalumian',
+    link: TELEGRAM_URL,
   },
   {
     name: 'YouTube',

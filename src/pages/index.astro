@@ -3,99 +3,190 @@ import {Image} from 'astro:assets';
 
 import Default from '@/layouts/Default.astro';
 import ArthurMalumianImage from '@/assets/arthur-malumian.jpg';
-import {PAGES_METADATA} from '@/consts';
+import LatestPosts from '@/components/LatestPosts.astro';
+import {PAGES_METADATA, TELEGRAM_URL} from '@/consts';
 
 const {title, description} = PAGES_METADATA.home;
 ---
 
 <Default title={title} description={description}>
-  <section>
-    <h1>Arthur Malumian</h1>
-    <Image
-      class='photo'
-      src={ArthurMalumianImage}
-      alt='Arthur Malumian'
-      layout='constrained'
-      width={240}
-      priority
-    />
-    <p>
-      I am Arthur Malumian (<span lang='ru'>рус. Арту́р Малумя́н</span>), a
-      programmer based in Novosibirsk, Russia.
-    </p>
-    <p>
-      I currently work as a <b>Frontend Software Engineer</b> at <a
-        href='https://www.cft.ru/'
-        target='_blank'
-        rel='noopener noreferrer'>CFT</a
-      >. You can find more details in my <a
-        href='/pdf/resume.pdf'
-        target='_blank'
-        rel='noopener'>resume</a
-      >.
-    </p>
-    <p>
-      I have been developing web applications since 2022. I work with both
-      frontend and backend technologies using TypeScript.
-    </p>
-    <p>
-      Continuous learning is important to me, so I read books on computer
-      science, explore new technologies, and strive to stay up to date with the
-      latest development trends.
-    </p>
-    <p>
-      I don’t have a passion for any particular technology — to me, they’re all
-      just tools. What truly matters is a solid understanding of programming
-      concepts and principles.
-    </p>
-    <p>
-      I am a Vim enthusiast. I like Vim’s philosophy and how it helps me work
-      efficiently. My
-      <a
-        href='https://github.com/amalumian/dotfiles'
-        target='_blank'
-        rel='noopener noreferrer'>dotfiles</a
-      >
-      can be found on GitHub.
-    </p>
-    <p>
-      I enjoy spending time with my girlfriend Lisa — whether we're watching TV
-      shows, taking evening walks, or playing video games. It’s a simple kind of
-      happiness that helps me recharge and stay inspired.
-    </p>
-    <p>
-      Also, I like keeping track of things I watch, read, or play, so you can
-      check out my profiles on
-      <a
-        href='https://www.goodreads.com/amalumian'
-        target='_blank'
-        rel='noopener noreferrer'>Goodreads</a
-      >,
-      <a
-        href='https://letterboxd.com/amalumian/'
-        target='_blank'
-        rel='noopener noreferrer'>Letterboxd</a
-      >, and
-      <a
-        href='https://backloggd.com/u/amalumian/'
-        target='_blank'
-        rel='noopener noreferrer'>Backloggd</a
-      >.
-    </p>
-    <p>
-      If you have any questions, please do not hesitate to contact me via
-      <a href='mailto:arthur@malumian.dev'>email</a>.
-    </p>
-  </section>
+  <div class='home'>
+    <div class='sidebar'>
+      <div class='profile'>
+        <Image
+          class='photo'
+          src={ArthurMalumianImage}
+          alt='Arthur Malumian'
+          layout='constrained'
+          width={280}
+          priority
+        />
+        <div>
+          <h1>Arthur Malumian</h1>
+          <div>Software Engineer</div>
+          <div>Novosibirsk, Russia</div>
+        </div>
+        <div class='contacts'>
+          <a href='mailto:arthur@malumian.dev'>arthur@malumian.dev</a>
+          <a href={TELEGRAM_URL} target='_blank' rel='noopener noreferrer'
+            >Telegram</a
+          >
+        </div>
+      </div>
+      <!-- Space below the profile is reserved for the Places globe. -->
+    </div>
+    <div class='content'>
+      <p>
+        I am Arthur Malumian (<span lang='ru'>рус. Арту́р Малумя́н</span>), a
+        programmer based in Novosibirsk, Russia.
+      </p>
+      <p>
+        I currently work as a <b>Frontend Software Engineer</b> at <a
+          href='https://www.cft.ru/'
+          target='_blank'
+          rel='noopener noreferrer'>CFT</a
+        >. You can find more details in my <a
+          href='/pdf/resume.pdf'
+          target='_blank'
+          rel='noopener'>resume</a
+        >.
+      </p>
+      <p>
+        I have been developing web applications since 2022. I work with both
+        frontend and backend technologies using TypeScript.
+      </p>
+      <p>
+        Continuous learning is important to me, so I read books on computer
+        science, explore new technologies, and strive to stay up to date with
+        the latest development trends.
+      </p>
+      <p>
+        I don’t have a passion for any particular technology — to me, they’re
+        all just tools. What truly matters is a solid understanding of
+        programming concepts and principles.
+      </p>
+      <p>
+        I am a Vim enthusiast. I like Vim’s philosophy and how it helps me work
+        efficiently. My
+        <a
+          href='https://github.com/amalumian/dotfiles'
+          target='_blank'
+          rel='noopener noreferrer'>dotfiles</a
+        >
+        can be found on GitHub.
+      </p>
+      <p>
+        I enjoy spending time with my girlfriend Lisa — whether we're watching
+        TV shows, taking evening walks, or playing video games. It’s a simple
+        kind of happiness that helps me recharge and stay inspired.
+      </p>
+      <p>
+        Also, I like keeping track of things I watch, read, or play, so you can
+        check out my profiles on
+        <a
+          href='https://www.goodreads.com/amalumian'
+          target='_blank'
+          rel='noopener noreferrer'>Goodreads</a
+        >,
+        <a
+          href='https://letterboxd.com/amalumian/'
+          target='_blank'
+          rel='noopener noreferrer'>Letterboxd</a
+        >, and
+        <a
+          href='https://backloggd.com/u/amalumian/'
+          target='_blank'
+          rel='noopener noreferrer'>Backloggd</a
+        >.
+      </p>
+      <p>
+        If you have any questions, please do not hesitate to contact me via
+        <a href='mailto:arthur@malumian.dev'>email</a>.
+      </p>
+      <LatestPosts />
+    </div>
+  </div>
 </Default>
 
 <style>
+  .home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-l);
+    margin-block: var(--space-l);
+  }
+
+  .profile {
+    display: grid;
+    grid-template-columns: min(35%, 11.5rem) 1fr;
+    align-items: stretch;
+    gap: var(--space-s) clamp(1rem, 4vw, 1.5rem);
+  }
+
   .photo {
-    margin: 0 0 var(--space-m) var(--space-m);
-    float: right;
-    width: 33%;
+    margin: 0;
+    width: 100%;
     max-height: none;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 1;
     object-fit: cover;
+  }
+
+  h1 {
+    margin: 0 0 var(--space-2xs);
+    max-width: 7em;
+    font-size: min(8vw, var(--font-size-heading-1));
+  }
+
+  .contacts {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-m);
+  }
+
+  @media (max-width: 21rem) {
+    .profile {
+      grid-template-columns: 1fr;
+    }
+
+    .photo {
+      width: 10rem;
+    }
+  }
+
+  @media (min-width: 52rem) {
+    .home {
+      grid-template-columns: clamp(240px, 26vw, 280px) minmax(0, 1fr);
+      margin-top: 2.5rem;
+    }
+
+    .content {
+      border-left: var(--border-subtle);
+      padding-left: var(--space-l);
+      line-height: 1.5;
+    }
+
+    .content p {
+      margin-bottom: var(--space-s);
+    }
+
+    .profile {
+      display: block;
+    }
+
+    .photo {
+      margin-bottom: var(--space-m);
+    }
+
+    h1 {
+      font-size: min(4.4vw, var(--font-size-heading-1));
+      margin-bottom: var(--space-s);
+    }
+
+    .contacts {
+      flex-direction: column;
+      align-items: start;
+      margin-top: var(--space-s);
+    }
   }
 </style>

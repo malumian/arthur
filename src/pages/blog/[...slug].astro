@@ -3,6 +3,7 @@ import {type CollectionEntry, getCollection, render} from 'astro:content';
 
 import FormattedDate from '@/components/FormattedDate.astro';
 import Default from '@/layouts/Default.astro';
+import {getSortedPosts} from '@/utils/get-sorted-posts';
 import {createExcerpt} from '@/utils/create-excerpt';
 
 export async function getStaticPaths() {
@@ -18,9 +19,7 @@ type Props = CollectionEntry<'blog'>;
 const post = Astro.props;
 const {Content, remarkPluginFrontmatter} = await render(post);
 const {minutesRead} = remarkPluginFrontmatter;
-const posts = (await getCollection('blog')).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
+const posts = await getSortedPosts();
 const currentPostIndex = posts.findIndex((p) => p.id === post.id);
 const previousPost =
   currentPostIndex < posts.length - 1 ? posts[currentPostIndex + 1] : null;
@@ -30,7 +29,7 @@ const minutesReadNumber = parseInt(minutesRead, 10);
 const excerpt = createExcerpt(post.body);
 ---
 
-<Default title={title} description={excerpt} date={date} lang={lang}>
+<Default narrow title={title} description={excerpt} date={date} lang={lang}>
   <article>
     <header>
       <h1>{title}</h1>

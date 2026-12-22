@@ -40,7 +40,7 @@ main {
   flex-direction: column;
   margin: 0 auto;
   padding: 0 var(--space-m) var(--space-xl);
-  max-width: calc(720px + 2 * var(--space-m));
+  max-width: calc(var(--page-width) + 2 * var(--space-m));
   width: 100%;
 }
 
