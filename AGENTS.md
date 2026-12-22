@@ -19,7 +19,7 @@ Run these commands from the repository root.
 
 ## Coding Style and Naming
 
-Use two-space indentation, single quotes, semicolons, and trailing commas. Omit spaces inside import braces. Follow Astro’s strict TypeScript settings and use the `@/` alias for imports from `src/`. Name components and layouts in PascalCase, such as `HeaderLink.astro`.
+Use two-space indentation, single quotes, semicolons, and trailing commas. Omit spaces inside import braces. Follow Astro’s strict TypeScript settings and use the `@/` alias for imports from `src/`. Use PascalCase for components and layouts such as `HeaderLink.astro`. Use lowercase, hyphenated filenames for utilities such as `src/utils/get-sorted-posts.ts`.
 
 The Husky pre-commit hook runs Prettier and ESLint fixes on staged Astro, TypeScript, and CSS files.
 
@@ -29,6 +29,6 @@ The repository has no automated test suite or coverage threshold. Run `npm run l
 
 ## Commits and Pull Requests
 
-The history contains only `Initial commit`, so no message convention is established. Use short, imperative subjects such as `Fix blog pagination links`.
+Follow the short, imperative subjects used in recent commits, such as `Add globe` and `Update resume`. Name the affected feature and describe the change.
 
 Describe the change and how you verified it. Link related issues and include screenshots for visible changes. Pushes to `main` trigger deployment to GitHub Pages.
