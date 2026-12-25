@@ -1,0 +1,90 @@
+---
+const roles = [
+  {
+    years: '2025–present',
+    company: 'Center of Financial Technologies',
+    title: 'Frontend Software Engineer',
+    description:
+      'I built a document template editor for F.Doc, an electronic signing service.',
+  },
+  {
+    years: '2024–2025',
+    company: 'Tasty Franchise',
+    title: 'Software Engineer',
+    description:
+      'I built a system to automate quality inspections for a restaurant franchise.',
+  },
+];
+---
+
+<section>
+  <h2>Career</h2>
+  <ol>
+    {
+      roles.map(({years, company, title, description}) => (
+        <li>
+          <span>{years}</span>
+          <div>
+            <h3>{company}</h3>
+            <span>{title}</span>
+            <p>{description}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  section {
+    margin-top: var(--space-xl);
+  }
+
+  h2 {
+    margin: 0;
+    padding-bottom: var(--space-xs);
+    border-bottom: var(--border-subtle);
+    font-size: var(--font-size-heading-4);
+  }
+
+  ol {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-2xs) 0 0;
+    font-size: var(--font-size-medium);
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 7em 1fr;
+    align-items: baseline;
+    gap: var(--space-3xs) var(--space-s);
+    padding-top: var(--space-xs);
+  }
+
+  li + li {
+    margin-top: var(--space-xs);
+  }
+
+  span {
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: min(var(--font-size-default), 1.125rem);
+    font-weight: 600;
+    line-height: inherit;
+  }
+
+  p {
+    margin-top: var(--space-3xs);
+  }
+
+  @media (max-width: 32rem) {
+    li {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

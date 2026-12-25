@@ -3,6 +3,7 @@ import {Image} from 'astro:assets';
 
 import Default from '@/layouts/Default.astro';
 import ArthurMalumianImage from '@/assets/arthur-malumian.jpg';
+import Career from '@/components/Career.astro';
 import Globe from '@/components/Globe.astro';
 import LatestPosts from '@/components/LatestPosts.astro';
 import {GITHUB_URL, PAGES_METADATA, TELEGRAM_URL} from '@/consts';
@@ -39,21 +40,15 @@ const {title, description} = PAGES_METADATA.home;
     <div class='content'>
       <p>
         I’m Arthur Malumian (<span lang='ru'>рус. Арту́р Малумя́н</span>), a
-        software engineer based in Novosibirsk, Russia. I currently work as a <b
-          >Frontend Software Engineer</b
-        > at <a
+        software engineer based in Novosibirsk, Russia. I’ve been building web
+        applications with TypeScript since 2022. Currently, I work on the
+        frontend at <a
           href='https://www.cft.ru/'
           target='_blank'
           rel='noopener noreferrer'>CFT</a
-        >. I’ve been building web applications since 2022, working with
-        TypeScript on both the frontend and backend.
+        >.
       </p>
-      <p>
-        I enjoy reading books on computer science, exploring new technologies,
-        and learning how things work under the hood. I’m not particularly
-        attached to any technology. To me, they’re all just tools. What matters
-        most is a solid understanding of software fundamentals.
-      </p>
+      <Career />
       <LatestPosts />
     </div>
   </div>
