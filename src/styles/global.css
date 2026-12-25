@@ -58,7 +58,6 @@ h1 {
   margin: var(--space-l) 0 var(--space-m);
   font-size: var(--font-size-heading-1);
   line-height: var(--line-height-heading-1);
-  text-transform: uppercase;
 }
 h2 {
   font-size: var(--font-size-heading-2);

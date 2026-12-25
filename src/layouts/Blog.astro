@@ -5,7 +5,6 @@ import {type CollectionEntry} from 'astro:content';
 import Default from '@/layouts/Default.astro';
 import FormattedDate from '@/components/FormattedDate.astro';
 import {createExcerpt} from '@/utils/create-excerpt';
-import {BLOG_POSTS_PER_PAGE} from '@/consts';
 
 type BlogPost = CollectionEntry<'blog'>;
 
@@ -13,14 +12,14 @@ interface Props {
   title: string;
   description: string;
   posts: BlogPost[];
-  page: Page<BlogPost>;
+  page: Pick<Page<BlogPost>, 'currentPage' | 'lastPage'>;
 }
 
 const {
   title,
   description,
   posts,
-  page: {currentPage, lastPage, total},
+  page: {currentPage, lastPage},
 } = Astro.props;
 
 const range = 2;
@@ -36,11 +35,6 @@ const getPageUrl = (pageNumber: number) => {
 <Default title={title} description={description}>
   <section class='blog'>
     <h1>{title}</h1>
-    <div class='posts-count'>
-      {
-        `Showing ${(currentPage - 1) * BLOG_POSTS_PER_PAGE + 1}–${Math.min(currentPage * BLOG_POSTS_PER_PAGE, total)} of ${total} posts`
-      }
-    </div>
     <div class='posts-list'>
       {
         posts.map((post: BlogPost) => {
@@ -109,20 +103,10 @@ const getPageUrl = (pageNumber: number) => {
 </Default>
 
 <style>
-  h1 {
-    margin-bottom: var(--space-xs);
-  }
-
   .blog {
     flex: 1;
     display: flex;
     flex-direction: column;
-  }
-
-  .posts-count {
-    margin: 0 0 var(--space-l);
-    line-height: 1;
-    font-size: var(--font-size-medium);
   }
 
   .posts-list {
