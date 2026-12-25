@@ -5,7 +5,7 @@ import Default from '@/layouts/Default.astro';
 import ArthurMalumianImage from '@/assets/arthur-malumian.jpg';
 import Globe from '@/components/Globe.astro';
 import LatestPosts from '@/components/LatestPosts.astro';
-import {PAGES_METADATA, TELEGRAM_URL} from '@/consts';
+import {GITHUB_URL, PAGES_METADATA, TELEGRAM_URL} from '@/consts';
 
 const {title, description} = PAGES_METADATA.home;
 ---
@@ -21,82 +21,41 @@ const {title, description} = PAGES_METADATA.home;
         width={280}
         priority
       />
-      <div>
+      <div class='identity'>
         <h1>Arthur Malumian</h1>
-        <div>Software Engineer</div>
+        <div class='job-title'>Software Engineer</div>
       </div>
       <div class='contacts'>
         <a href='mailto:arthur@malumian.dev'>arthur@malumian.dev</a>
         <a href={TELEGRAM_URL} target='_blank' rel='noopener noreferrer'
           >Telegram</a
         >
+        <a href='/pdf/resume.pdf' target='_blank' rel='noopener'>Resume</a>
+        <a href={GITHUB_URL} target='_blank' rel='noopener noreferrer'>GitHub</a
+        >
       </div>
     </div>
+    <Globe />
     <div class='content'>
       <p>
         I’m Arthur Malumian (<span lang='ru'>рус. Арту́р Малумя́н</span>), a
-        software engineer based in Novosibirsk, Russia.
-      </p>
-      <p>
-        I currently work as a <b>Frontend Software Engineer</b> at <a
+        software engineer based in Novosibirsk, Russia. I currently work as a <b
+          >Frontend Software Engineer</b
+        > at <a
           href='https://www.cft.ru/'
           target='_blank'
           rel='noopener noreferrer'>CFT</a
-        >. You can find more details in my <a
-          href='/pdf/resume.pdf'
-          target='_blank'
-          rel='noopener'>resume</a
-        >.
-      </p>
-      <p>
-        I’ve been building web applications since 2022, working with TypeScript
-        on both the frontend and backend.
+        >. I’ve been building web applications since 2022, working with
+        TypeScript on both the frontend and backend.
       </p>
       <p>
         I enjoy reading books on computer science, exploring new technologies,
-        and learning how things work under the hood.
-      </p>
-      <p>
-        I’m not particularly attached to any technology. To me, they’re all just
-        tools. What matters most is a solid understanding of software
-        fundamentals.
-      </p>
-      <p>
-        I like Vim’s philosophy and how it helps me work efficiently. You can
-        find my
-        <a
-          href='https://github.com/amalumian/dotfiles'
-          target='_blank'
-          rel='noopener noreferrer'>dotfiles</a
-        >
-        on GitHub.
-      </p>
-      <p>
-        Outside of work, one of my favorite ways to unwind is to spend time with
-        my girlfriend Liza.
-      </p>
-      <p>
-        I also like keeping track of the books I read, movies I watch, and games
-        I play. You can find me on
-        <a
-          href='https://www.goodreads.com/amalumian'
-          target='_blank'
-          rel='noopener noreferrer'>Goodreads</a
-        >,
-        <a
-          href='https://letterboxd.com/amalumian/'
-          target='_blank'
-          rel='noopener noreferrer'>Letterboxd</a
-        >, and
-        <a
-          href='https://backloggd.com/u/amalumian/'
-          target='_blank'
-          rel='noopener noreferrer'>Backloggd</a
-        >.
+        and learning how things work under the hood. I’m not particularly
+        attached to any technology. To me, they’re all just tools. What matters
+        most is a solid understanding of software fundamentals.
       </p>
       <LatestPosts />
     </div>
-    <Globe />
   </div>
 </Default>
 
@@ -120,13 +79,24 @@ const {title, description} = PAGES_METADATA.home;
     width: 100%;
     max-height: none;
     aspect-ratio: 1;
+    border-radius: 50%;
     object-fit: cover;
+  }
+
+  .identity {
+    container-type: inline-size;
+    align-self: center;
   }
 
   h1 {
     margin: 0 0 var(--space-2xs);
-    max-width: 7em;
-    font-size: min(8vw, var(--font-size-heading-1));
+    font-size: clamp(1.125rem, 11cqi, var(--font-size-heading-3));
+    letter-spacing: -0.02em;
+  }
+
+  .job-title {
+    font-size: min(var(--font-size-default), 1.125rem);
+    color: var(--color-text-secondary);
   }
 
   .contacts {
@@ -134,6 +104,7 @@ const {title, description} = PAGES_METADATA.home;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3xs) var(--space-m);
+    font-size: 1rem;
   }
 
   @media (max-width: 21rem) {
@@ -155,7 +126,6 @@ const {title, description} = PAGES_METADATA.home;
 
     .content {
       grid-area: 1 / 2 / 3;
-      border-left: var(--border-subtle);
       padding-left: var(--space-l);
       line-height: 1.5;
     }
@@ -172,14 +142,10 @@ const {title, description} = PAGES_METADATA.home;
       margin-bottom: var(--space-m);
     }
 
-    h1 {
-      font-size: min(4.4vw, var(--font-size-heading-1));
-      margin-bottom: var(--space-s);
-    }
-
     .contacts {
       flex-direction: column;
       align-items: start;
+      gap: var(--space-2xs);
       margin-top: var(--space-s);
     }
   }

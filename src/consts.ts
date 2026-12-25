@@ -19,10 +19,6 @@ export const PAGES_METADATA = {
 
 export const ROUTES = [
   {
-    name: 'Home',
-    link: '/',
-  },
-  {
     name: 'Blog',
     link: '/blog/',
   },
@@ -33,11 +29,12 @@ export const HOME_COUNTRY = 'RU';
 export const VISITED_COUNTRIES = ['KR', 'KZ'];
 
 export const TELEGRAM_URL = 'https://t.me/amalumian';
+export const GITHUB_URL = 'https://github.com/amalumian';
 
 export const SOCIALS = [
   {
     name: 'GitHub',
-    link: 'https://github.com/amalumian',
+    link: GITHUB_URL,
   },
   {
     name: 'LinkedIn',

@@ -2,54 +2,77 @@
 import FormattedDate from '@/components/FormattedDate.astro';
 import {getSortedPosts} from '@/utils/get-sorted-posts';
 
-const posts = (await getSortedPosts()).slice(0, 3);
+const posts = (await getSortedPosts()).slice(0, 5);
 ---
 
 <section>
-  <h2>Latest posts</h2>
+  <header>
+    <h2>Latest posts</h2>
+    <a href='/blog/' aria-label='View all posts'>View all &nbsp;&#8594;</a>
+  </header>
   <ul>
     {
       posts.map(({id, data}) => (
         <li>
-          <a href={`/blog/${id}/`}>{data.title}</a>
-          <FormattedDate date={data.date} month='short' />
+          <a class='post' href={`/blog/${id}/`}>
+            <FormattedDate date={data.date} month='short' />
+            <span>{data.title}</span>
+          </a>
         </li>
       ))
     }
   </ul>
-  <a href='/blog/'>View all posts &nbsp;&#8594;</a>
 </section>
 
 <style>
   section {
     margin-top: var(--space-xl);
-    padding-top: var(--space-m);
-    border-top: var(--border-subtle);
+  }
+
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    padding-bottom: var(--space-xs);
+    border-bottom: var(--border-subtle);
+    font-size: var(--font-size-medium);
   }
 
   h2 {
-    margin: 0 0 var(--space-2xs);
-    font-size: var(--font-size-heading-3);
+    margin: 0;
+    font-size: var(--font-size-heading-4);
   }
 
   ul {
     list-style: none;
     padding: 0;
-    margin: 0 0 var(--space-s);
+    margin: var(--space-2xs) 0 0;
   }
 
-  li {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
+  .post {
+    display: grid;
+    grid-template-columns: 7em minmax(0, 1fr);
     gap: var(--space-s);
+    align-items: baseline;
     padding-block: var(--space-xs);
-    border-bottom: var(--border-subtle);
+    color: var(--color-text-base);
+    font-size: var(--font-size-medium);
+    text-decoration: none;
   }
 
-  li :global(time) {
-    white-space: nowrap;
-    font-size: var(--font-size-medium);
+  .post :global(time) {
     color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .post span {
+    font-size: min(var(--font-size-default), 1.125rem);
+    font-weight: 500;
+  }
+
+  .post:hover,
+  .post:focus-visible {
+    color: var(--color-primary);
   }
 </style>
