@@ -29,7 +29,7 @@ const minutesReadNumber = parseInt(minutesRead, 10);
 const excerpt = createExcerpt(post.body);
 ---
 
-<Default narrow title={title} description={excerpt} date={date} lang={lang}>
+<Default title={title} description={excerpt} date={date} lang={lang}>
   <article>
     <header>
       <h1>{title}</h1>
@@ -40,33 +40,55 @@ const excerpt = createExcerpt(post.body);
         <li class='detail'>{minutesReadNumber} minutes to read</li>
       </ul>
     </header>
-    <div lang={lang}>
+    <div class='post-content' lang={lang}>
       <Content />
     </div>
-    <div class='posts-nav'>
-      {
-        previousPost && (
-          <div class='posts-nav-item'>
-            <a href={`/blog/${previousPost.id}/`}>
-              &#8592;&nbsp;{previousPost.data.title}
-            </a>
-          </div>
-        )
-      }
-      {
-        nextPost && (
-          <div class='posts-nav-item posts-nav-item-next'>
-            <a href={`/blog/${nextPost.id}/`}>
-              {nextPost.data.title}&nbsp;&#8594;
-            </a>
-          </div>
-        )
-      }
-    </div>
   </article>
+  <nav class='posts-nav' aria-label='Post navigation'>
+    {
+      previousPost && (
+        <div class='posts-nav-item'>
+          <a href={`/blog/${previousPost.id}/`}>
+            &#8592;&nbsp;{previousPost.data.title}
+          </a>
+        </div>
+      )
+    }
+    {
+      nextPost && (
+        <div class='posts-nav-item posts-nav-item-next'>
+          <a href={`/blog/${nextPost.id}/`}>
+            {nextPost.data.title}&nbsp;&#8594;
+          </a>
+        </div>
+      )
+    }
+  </nav>
 </Default>
 
 <style>
+  article {
+    width: 100%;
+    max-width: 55rem;
+    margin-inline: auto;
+  }
+
+  header,
+  .post-content > :global(*) {
+    max-width: 45rem;
+    margin-inline: auto;
+  }
+
+  .post-content > :global(pre),
+  .post-content > :global(figure),
+  .post-content > :global(p:has(> :is(img, picture, video):only-child)) {
+    max-width: 100%;
+  }
+
+  .post-content :global(pre) {
+    overflow-x: auto;
+  }
+
   h1 {
     margin-bottom: var(--space-xs);
   }

@@ -6,7 +6,6 @@ import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 
 interface Props {
-  narrow?: boolean;
   title: string;
   description: string;
   date?: Date;
@@ -27,7 +26,7 @@ const {title, description, date, image, lang} = Astro.props;
       lang={lang}
     />
   </head>
-  <body class:list={{narrow: Astro.props.narrow}}>
+  <body>
     <Header />
     <main id='content'>
       <slot />
@@ -35,9 +34,3 @@ const {title, description, date, image, lang} = Astro.props;
     <Footer />
   </body>
 </html>
-
-<style>
-  .narrow {
-    --page-width: 720px;
-  }
-</style>
