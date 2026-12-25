@@ -1,15 +1,15 @@
 ---
 import FormattedDate from '@/components/FormattedDate.astro';
+import Section from '@/components/Section.astro';
 import {getSortedPosts} from '@/utils/get-sorted-posts';
 
 const posts = (await getSortedPosts()).slice(0, 5);
 ---
 
-<section>
-  <header>
-    <h2>Latest posts</h2>
-    <a href='/blog/' aria-label='View all posts'>View all &nbsp;&#8594;</a>
-  </header>
+<Section title='Latest posts'>
+  <a slot='action' href='/blog/' aria-label='View all posts'
+    >View all &nbsp;&#8594;</a
+  >
   <ul>
     {
       posts.map(({id, data}) => (
@@ -22,40 +22,21 @@ const posts = (await getSortedPosts()).slice(0, 5);
       ))
     }
   </ul>
-</section>
+</Section>
 
 <style>
-  section {
-    margin-top: var(--space-xl);
-  }
-
-  header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-xs);
-    padding-bottom: var(--space-xs);
-    border-bottom: var(--border-subtle);
-    font-size: var(--font-size-medium);
-  }
-
-  h2 {
-    margin: 0;
-    font-size: var(--font-size-heading-4);
-  }
-
   ul {
     list-style: none;
     padding: 0;
-    margin: var(--space-2xs) 0 0;
+    margin: var(--space-s) 0 0;
   }
 
   .post {
     display: grid;
-    grid-template-columns: 7em minmax(0, 1fr);
-    gap: var(--space-s);
+    grid-template-columns: var(--date-width) minmax(0, 1fr);
+    gap: var(--date-gap);
     align-items: baseline;
-    padding-block: var(--space-xs);
+    padding-block: 0.625rem;
     color: var(--color-text-base);
     font-size: var(--font-size-medium);
     text-decoration: none;
@@ -67,12 +48,19 @@ const posts = (await getSortedPosts()).slice(0, 5);
   }
 
   .post span {
-    font-size: min(var(--font-size-default), 1.125rem);
+    font-size: var(--font-size-default);
     font-weight: 500;
   }
 
   .post:hover,
   .post:focus-visible {
     color: var(--color-primary);
+  }
+
+  @media (max-width: 32rem) {
+    .post {
+      grid-template-columns: 7.5em minmax(0, 1fr);
+      gap: var(--space-xs);
+    }
   }
 </style>

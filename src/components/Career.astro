@@ -1,4 +1,6 @@
 ---
+import Section from '@/components/Section.astro';
+
 const roles = [
   {
     years: '2025–present',
@@ -17,13 +19,12 @@ const roles = [
 ];
 ---
 
-<section>
-  <h2>Career</h2>
+<Section title='Career'>
   <ol>
     {
       roles.map(({years, company, title, description}) => (
         <li>
-          <span>{years}</span>
+          <span class='years'>{years}</span>
           <div>
             <h3>{company}</h3>
             <span>{title}</span>
@@ -33,48 +34,65 @@ const roles = [
       ))
     }
   </ol>
-</section>
+</Section>
 
 <style>
-  section {
-    margin-top: var(--space-xl);
-  }
-
-  h2 {
-    margin: 0;
-    padding-bottom: var(--space-xs);
-    border-bottom: var(--border-subtle);
-    font-size: var(--font-size-heading-4);
-  }
-
   ol {
     list-style: none;
     padding: 0;
-    margin: var(--space-2xs) 0 0;
-    font-size: var(--font-size-medium);
+    margin: var(--space-m) 0 0;
+    font-size: 1rem;
   }
 
   li {
+    --marker-x: calc(var(--date-width) + var(--space-s));
+    --marker-y: 0.875rem;
+    position: relative;
     display: grid;
-    grid-template-columns: 7em 1fr;
+    grid-template-columns: var(--date-width) minmax(0, 1fr);
+    gap: var(--space-3xs) var(--date-gap);
     align-items: baseline;
-    gap: var(--space-3xs) var(--space-s);
-    padding-top: var(--space-xs);
   }
 
-  li + li {
-    margin-top: var(--space-xs);
+  li:not(:last-child) {
+    padding-bottom: 2.5rem;
+  }
+
+  li::before,
+  li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: var(--marker-y);
+    left: var(--marker-x);
+    transform: translateX(-50%);
+  }
+
+  li::before {
+    width: var(--space-2xs);
+    height: var(--space-2xs);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--color-primary);
+    z-index: 1;
+  }
+
+  li:not(:last-child)::after {
+    height: 100%;
+    border-left: 2px solid var(--color-border);
   }
 
   span {
     color: var(--color-text-secondary);
+  }
+
+  .years {
     font-variant-numeric: tabular-nums;
+    font-size: var(--font-size-medium);
   }
 
   h3 {
     margin: 0;
-    font-size: min(var(--font-size-default), 1.125rem);
-    font-weight: 600;
+    font-size: max(1.125rem, var(--font-size-default));
     line-height: inherit;
   }
 
@@ -84,7 +102,10 @@ const roles = [
 
   @media (max-width: 32rem) {
     li {
-      grid-template-columns: 1fr;
+      --marker-x: var(--space-3xs);
+      --marker-y: 0.6875rem;
+      grid-template-columns: minmax(0, 1fr);
+      padding-left: var(--space-m);
     }
   }
 </style>
